@@ -1,0 +1,250 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  SUPPORT
+  SALES
+}
+
+enum Plan {
+  FREE
+  STARTER
+  SCALE
+  ENTERPRISE
+}
+
+enum MessageType {
+  TEXT
+  IMAGE
+  AUDIO
+  DOCUMENT
+  SYSTEM
+}
+
+model Tenant {
+  id           String       @id @default(cuid())
+  name         String
+  domain       String       @unique
+  description  String?
+  branding     Branding?
+  users        User[]
+  contacts     Contact[]
+  conversations Conversation[]
+  faqs         FAQ[]
+  tickets      Ticket[]
+  automationRules AutomationRule[]
+  reservations Reservation[]
+  knowledgeDocuments KnowledgeDocument[]
+  subscription Subscription?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model Branding {
+  id          String   @id @default(cuid())
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  tenantId    String   @unique
+  logoUrl     String?
+  primaryColor String?  @default("#0f172a")
+  accentColor String?  @default("#2563eb")
+  welcomeText String?  @default("Hola, soy tu asistente inteligente.")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  password     String
+  firstName    String
+  lastName     String?
+  role         Role      @default(SUPPORT)
+  tenant       Tenant    @relation(fields: [tenantId], references: [id])
+  tenantId     String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Conversation {
+  id             String      @id @default(cuid())
+  title          String
+  tenant         Tenant      @relation(fields: [tenantId], references: [id])
+  tenantId       String
+  status         String      @default("open")
+  source         String      @default("whatsapp")
+  messages       Message[]
+  contact        Contact?    @relation(fields: [contactId], references: [id])
+  contactId      String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model Message {
+  id             String      @id @default(cuid())
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  conversationId String
+  sender         String
+  type           MessageType @default(TEXT)
+  content        String
+  metadata       Json?
+  createdAt      DateTime    @default(now())
+}
+
+model Contact {
+  id           String      @id @default(cuid())
+  tenant       Tenant      @relation(fields: [tenantId], references: [id])
+  tenantId     String
+  name         String
+  phone        String
+  email        String?
+  tags         String[]    @default([])
+  notes        String?
+  conversations Conversation[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model FAQ {
+  id           String      @id @default(cuid())
+  tenant       Tenant      @relation(fields: [tenantId], references: [id])
+  tenantId     String
+  question     String
+  answer       String
+  intent       String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model Ticket {
+  id           String      @id @default(cuid())
+  tenant       Tenant      @relation(fields: [tenantId], references: [id])
+  tenantId     String
+  subject      String
+  description  String?
+  status       String      @default("open")
+  priority     String      @default("medium")
+  assigneeId   String?
+  assignee     User?       @relation(fields: [assigneeId], references: [id])
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model Subscription {
+  id           String   @id @default(cuid())
+  tenant       Tenant   @relation(fields: [tenantId], references: [id])
+  tenantId     String   @unique
+  plan         Plan     @default(FREE)
+  monthlyLimit Int      @default(1000)
+  usedMessages Int      @default(0)
+  status       String   @default("active")
+  nextBilling  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model WhatsAppConfig {
+  id           String   @id @default(cuid())
+  tenant       Tenant   @relation(fields: [tenantId], references: [id])
+  tenantId     String   @unique
+  phoneNumber  String?
+  apiToken     String?
+  phoneId      String?
+  connected    Boolean  @default(false)
+  updatedAt    DateTime @updatedAt
+}
+
+model AutomationRule {
+  id          String   @id @default(cuid())
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  tenantId    String
+  name        String
+  triggerType String
+  actionType  String
+  payload     Json
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Reservation {
+  id            String   @id @default(cuid())
+  tenant        Tenant   @relation(fields: [tenantId], references: [id])
+  tenantId      String
+  customerName  String
+  phone         String
+  email         String?
+  service       String
+  status        String   @default("pending")
+  scheduledAt   DateTime
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @updatedAt
+}
+
+model KnowledgeDocument {
+  id         String   @id @default(cuid())
+  tenant     Tenant   @relation(fields: [tenantId], references: [id])
+  tenantId   String
+  title      String
+  source     String
+  content    String
+  metadata   Json     @default({})
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+}
+
+model Campaign {
+  id          String   @id @default(cuid())
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  tenantId    String
+  name        String
+  description String?
+  channels    String[] @default([])
+  scheduledAt DateTime?
+  status      String   @default("draft")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+}
+
+model Flow {
+  id         String   @id @default(cuid())
+  tenant     Tenant   @relation(fields: [tenantId], references: [id])
+  tenantId   String
+  name       String
+  type       String
+  nodes      Json
+  active     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+}
+
+model AudioAsset {
+  id        String   @id @default(cuid())
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+  tenantId  String
+  name      String
+  url       String
+  duration  Int?
+  metadata  Json?    @default({})
+  createdAt DateTime @default(now())
+}
+
+model WhiteLabel {
+  id          String   @id @default(cuid())
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+  tenantId    String   @unique
+  companyName String?
+  logoUrl     String?
+  primaryColor String?
+  accentColor  String?
+  customDomain String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @updatedAt
+}
