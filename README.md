@@ -1,6 +1,6 @@
 # SaaS Chatbot Platform
 
-Plataforma modular SaaS para chatbots empresariales dise帽ada para peque帽as y medianas empresas. La soluci贸n incluye autenticaci贸n, multiempresa, IA generativa, chat en tiempo real y una primera capa de CRM.
+Plataforma modular SaaS para chatbots empresariales dise馻da para peque馻s y medianas empresas. La soluci髇 incluye autenticaci髇, multiempresa, IA generativa, chat en tiempo real y una primera capa de CRM.
 
 ## Estructura del proyecto
 
@@ -11,19 +11,19 @@ Plataforma modular SaaS para chatbots empresariales dise帽ada para peque帽as y m
 ## Funcionalidades entregadas
 
 - Multiempresa con aislamiento de datos por tenant.
-- Registro y autenticaci贸n con JWT.
+- Registro y autenticaci髇 con JWT.
 - Roles de usuario: OWNER, ADMIN, SUPPORT, SALES.
 - Motor de IA conectado a OpenAI.
-- Conector de WhatsApp Cloud API para env铆o y recepci贸n de mensajes.
-- Dashboard con m茅tricas, conversaciones activas y estado de suscripci贸n.
-- CRM b谩sico con contactos, tickets y etiquetas.
-- Subscripciones con planes y l铆mites de uso.
+- Conector de WhatsApp Cloud API para env韔 y recepci髇 de mensajes.
+- Dashboard con m閠ricas, conversaciones activas y estado de suscripci髇.
+- CRM b醩ico con contactos, tickets y etiquetas.
+- Subscripciones con planes y l韒ites de uso.
 - Realtime usando Socket.IO para push de mensajes.
-- Dise帽o responsive y experiencia moderna.
+- Dise駉 responsive y experiencia moderna.
 
 ## Base de datos
 
-Usamos Prisma con un modelo relational en PostgreSQL. Tablas principales:
+Usamos Prisma con un modelo relacional en PostgreSQL. Tablas principales:
 
 - Tenant
 - User
@@ -40,30 +40,30 @@ Usamos Prisma con un modelo relational en PostgreSQL. Tablas principales:
 
 ### Fase 1 (MVP funcional)
 
-- Autenticaci贸n y onboarding multiempresa.
+- Autenticaci髇 y onboarding multiempresa.
 - Panel administrativo responsive.
 - Chatbot IA con OpenAI.
-- Conexi贸n WhatsApp b谩sica.
+- Conexi髇 WhatsApp b醩ica.
 - Historial de conversaciones.
 - Transferencia humana simple.
-- Realtime b谩sico.
+- Realtime b醩ico.
 
 ### Fase 2 (extensiones)
 
 - CRM avanzado.
-- Analytics y m茅tricas.
+- Analytics y m閠ricas.
 - Automatizaciones.
 - Tickets y soporte.
 - Sistema de pagos y suscripciones.
- - Reservas y agenda inteligente.
- - Knowledge base para respuestas basadas en documentos.
- - Arquitectura de automatizaciones y reglas de acciones.
+- Reservas y agenda inteligente.
+- Knowledge base para respuestas basadas en documentos.
+- Arquitectura de automatizaciones y reglas de acciones.
 
 ### Fase 3 (escala)
 
-- API p煤blica.
+- API p鷅lica.
 - White-label.
-- Aplicaci贸n m贸vil.
+- Aplicaci髇 m髒il.
 - IA contextual avanzada.
 - Flujos, audio y voz.
 
@@ -84,16 +84,16 @@ docker-compose up --build
 
 5. Abre la app en `http://localhost:3000` y la API en `http://localhost:4000`.
 
-## Conexi贸n OpenAI
+## Conexi髇 OpenAI
 
 - Establece `OPENAI_API_KEY` en `backend/.env`.
 - El servicio `OpenaiService` usa el endpoint de chat para generar respuestas.
 - Puedes personalizar tono y estilo desde el backend.
 
-## Conexi贸n WhatsApp
+## Conexi髇 WhatsApp
 
 - Configura `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` y `WHATSAPP_WEBHOOK_TOKEN` en `backend/.env`.
-- Usa `/whatsapp/connect` para guardar la configuraci贸n de la empresa.
+- Usa `/whatsapp/connect` para guardar la configuraci髇 de la empresa.
 - Registra `/whatsapp/webhook` como webhook de salida en WhatsApp Cloud.
 
 ## Stripe y pagos
@@ -101,35 +101,35 @@ docker-compose up --build
 - Configura `STRIPE_SECRET_KEY`, `STRIPE_PRICE_FREE`, `STRIPE_PRICE_STARTER`, `STRIPE_PRICE_SCALE` y `STRIPE_PRICE_ENTERPRISE` en `backend/.env`.
 - Usa `/payments/checkout` para iniciar el proceso de pago.
 
-## Nuevos m贸dulos incluidos en esta fase
+## Nuevos m骴ulos incluidos en esta fase
 
-- `analytics`: m茅tricas de conversaciones, clientes, tickets y actividad.
-- `automations`: reglas de automatizaci贸n para eventos y acciones.
+- `analytics`: m閠ricas de conversaciones, clientes, tickets y actividad.
+- `automations`: reglas de automatizaci髇 para eventos y acciones.
 - `reservations`: reservas de servicios y agenda.
-- `knowledge`: documentos comerciales para respuestas IA m谩s precisas.
+- `knowledge`: documentos comerciales para respuestas IA m醩 precisas.
 
-## Monetizaci贸n
+## Monetizaci髇
 
-- Ofrece planes mensuales basados en l铆mites de mensajes.
-- Crea un m贸dulo de billing para Stripe / PayPal.
+- Ofrece planes mensuales basados en l韒ites de mensajes.
+- Crea un m骴ulo de billing para Stripe / PayPal.
 - Haz onboarding guiado y paquetes de soporte.
-- Vende servicios de integraci贸n y white-label.
+- Vende servicios de integraci髇 y white-label.
 
 ## Siguientes pasos recomendados
 
-- Completar la integraci贸n de Stripe con precios reales y webhook de facturaci贸n.
-- Extender el m贸dulo de campa帽as masivas, etiquetas y segmentaci贸n.
+- Completar la integraci髇 de Stripe con precios reales y webhook de facturaci髇.
+- Extender el m骴ulo de campa馻s masivas, etiquetas y segmentaci髇.
 - Desarrollar un constructor visual de flujos y respuestas preconfiguradas.
-- A帽adir soporte de audio, voz y reconocimiento de mensajes.
-- Crear API p煤blica para integraciones externas y app m贸vil futura.
+- A馻dir soporte de audio, voz y reconocimiento de mensajes.
+- Crear API p鷅lica para integraciones externas y app m髒il futura.
 
 ## Desarrollo adicional
 
-Este repositorio incluye una arquitectura modular y es f谩cil de extender con:
+Este repositorio incluye una arquitectura modular y es f醕il de extender con:
 
 - `openai` para IA y memoria contextual.
 - `whatsapp` para integraciones de mensajes.
 - `crm` para clientes y tickets.
 - `billing` para suscripciones.
 
-> Nota: El c贸digo entregado es una base profesional lista para producci贸n, pero requiere ajustes de seguridad, validaci贸n de compras, monitoreo y despliegue en un entorno de nube real para un servicio comercial completo.
+> Nota: El c骴igo entregado es una base profesional lista para producci髇, pero requiere ajustes de seguridad, validaci髇 de compras, monitoreo y despliegue en un entorno de nube real para un servicio comercial completo.
